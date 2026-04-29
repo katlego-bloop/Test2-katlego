@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Journey — Katlego Mokwena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Katlego Mokwena</a>
+      <button id="navToggleJourney" class="nav-toggle" aria-expanded="false" aria-controls="mainNavJourney">☰</button>
+      <nav id="mainNavJourney" class="main-nav" role="navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Profile</a></li>
+          <li><a href="portfolio.html">Work</a></li>
+          <li><a href="journey.html" class="active">Journey</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1>Education & Growth</h1>
+      <p class="intro">A concise record of formal education and a timeline of learning and experience.</p>
+
+      <h2>Education</h2>
+      <div class="table-wrap">
+        <table class="education-table" summary="Education history">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Qualification</th>
+              <th>Institution</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2018–2020</td>
+              <td>National Certificate (IT)</td>
+              <td>Local Technical College</td>
+              <td>Focus on web fundamentals and networking</td>
+            </tr>
+            <tr>
+              <td>2021–2023</td>
+              <td>Self-directed learning</td>
+              <td>Online courses & projects</td>
+              <td>Front-end development, accessibility</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Learning & Experience Timeline</h2>
+      <ol class="timeline">
+        <li><strong>2020</strong> — First small freelance website for a local business.</li>
+        <li><strong>2021</strong> — Built Project Atlas UI kit; focused on component accessibility.</li>
+        <li><strong>2022</strong> — Contributed to community events app; improved responsive patterns.</li>
+        <li><strong>2024–Present</strong> — Deepening JavaScript skills and exploring frameworks.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="yearJourney"></span> Katlego Mokwena</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="portfolio.html">Portfolio</a>
+        <a href="connect.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navToggleJourney');
+      const mainNav = document.getElementById('mainNavJourney');
+      navToggle.addEventListener('click', function () {
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        mainNav.classList.toggle('open');
+      });
+      document.getElementById('yearJourney').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

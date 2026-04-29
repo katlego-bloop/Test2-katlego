@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Katlego Mokwena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Katlego Mokwena</a>
+      <button id="navTogglePort" class="nav-toggle" aria-expanded="false" aria-controls="mainNavPort">☰</button>
+      <nav id="mainNavPort" class="main-nav" role="navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Profile</a></li>
+          <li><a href="portfolio.html" class="active">Work</a></li>
+          <li><a href="journey.html">Journey</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="work-showcase">
+      <h1>Work Showcase</h1>
+      <p class="intro">Selected projects that demonstrate design, front-end development, and problem solving.</p>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-media" aria-hidden="true">
+            <!-- Inline SVG placeholder screenshot -->
+            <svg width="420" height="220" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project 1 screenshot">
+              <rect width="420" height="220" rx="10" fill="#071a2a"/>
+              <g fill="#9be7ff" opacity="0.9">
+                <rect x="18" y="18" width="384" height="184" rx="8" fill="#0b1220"/>
+                <rect x="36" y="36" width="120" height="18" rx="4" fill="#60a5fa"/>
+                <rect x="36" y="64" width="320" height="12" rx="4" fill="#94a3b8"/>
+                <rect x="36" y="84" width="280" height="10" rx="4" fill="#94a3b8"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Project Atlas</h3>
+            <p class="muted">A responsive UI kit and small component library for accessible dashboards.</p>
+            <p>Purpose: Provide a lightweight set of components and patterns for building admin dashboards with accessibility in mind.</p>
+            <p><strong>Technologies:</strong> HTML, CSS (Grid & Flexbox), vanilla JavaScript</p>
+            <div class="project-actions">
+              <a class="btn primary" href="#" aria-label="View Project Atlas">View Project</a>
+              <a class="btn ghost" href="#" aria-label="Source code for Project Atlas">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-media" aria-hidden="true">
+            <svg width="420" height="220" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project 2 screenshot">
+              <rect width="420" height="220" rx="10" fill="#071a2a"/>
+              <g fill="#9be7ff" opacity="0.9">
+                <rect x="18" y="18" width="384" height="184" rx="8" fill="#0b1220"/>
+                <circle cx="80" cy="80" r="28" fill="#60a5fa"/>
+                <rect x="120" y="36" width="220" height="12" rx="4" fill="#94a3b8"/>
+                <rect x="120" y="60" width="180" height="10" rx="4" fill="#94a3b8"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Local Events Finder</h3>
+            <p class="muted">A small web app to discover community events and RSVP.</p>
+            <p>Purpose: Help local communities find and share events with a simple, mobile-first interface.</p>
+            <p><strong>Technologies:</strong> HTML, CSS, JavaScript, simple JSON data</p>
+            <div class="project-actions">
+              <a class="btn primary" href="#" aria-label="View Local Events Finder">View Project</a>
+              <a class="btn ghost" href="#" aria-label="Source code for Local Events Finder">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="yearPort"></span> Katlego Mokwena</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="about.html">Profile</a>
+        <a href="connect.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navTogglePort');
+      const mainNav = document.getElementById('mainNavPort');
+      navToggle.addEventListener('click', function () {
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        mainNav.classList.toggle('open');
+      });
+      document.getElementById('yearPort').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
